@@ -9,57 +9,57 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   
-  /* Elegant Monochrome & Gold Theme */
+  /* Modern Red & White Theme */
   --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(240 10% 3.9%);
+  --color-foreground: hsl(0 0% 13%);
   
   --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(240 10% 3.9%);
+  --color-card-foreground: hsl(0 0% 13%);
   
   --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(240 10% 3.9%);
+  --color-popover-foreground: hsl(0 0% 13%);
   
-  /* Primary: Deep Charcoal/Navy */
-  --color-primary: hsl(240 5.9% 10%);
-  --color-primary-foreground: hsl(0 0% 98%);
+  /* Primary: Vibrant Red */
+  --color-primary: hsl(0 100% 45%);
+  --color-primary-foreground: hsl(0 0% 100%);
   
-  /* Secondary: Elegant Gold/Bronze */
-  --color-secondary: hsl(35 40% 50%);
-  --color-secondary-foreground: hsl(0 0% 98%);
+  /* Secondary: White with Gray accents */
+  --color-secondary: hsl(0 0% 98%);
+  --color-secondary-foreground: hsl(0 0% 13%);
   
-  --color-muted: hsl(240 4.8% 95.9%);
-  --color-muted-foreground: hsl(240 3.8% 46.1%);
+  --color-muted: hsl(0 0% 93%);
+  --color-muted-foreground: hsl(0 0% 45%);
   
-  --color-accent: hsl(240 4.8% 95.9%);
-  --color-accent-foreground: hsl(240 5.9% 10%);
+  --color-accent: hsl(0 100% 45%);
+  --color-accent-foreground: hsl(0 0% 100%);
   
   --color-destructive: hsl(0 84.2% 60.2%);
   --color-destructive-foreground: hsl(0 0% 98%);
   
-  --color-border: hsl(240 5.9% 90%);
-  --color-input: hsl(240 5.9% 90%);
-  --color-ring: hsl(240 5.9% 10%);
+  --color-border: hsl(0 0% 90%);
+  --color-input: hsl(0 0% 90%);
+  --color-ring: hsl(0 100% 45%);
   
   --color-radius: 0.5rem;
   
   --font-sans: 'Cairo', 'Montserrat', sans-serif;
   --font-heading: 'Cairo', 'Montserrat', sans-serif;
   
-  /* Charts - Keeping standard helpful palette */
-  --color-chart-1: hsl(12 76% 61%);
-  --color-chart-2: hsl(173 58% 39%);
-  --color-chart-3: hsl(197 37% 24%);
-  --color-chart-4: hsl(43 74% 66%);
-  --color-chart-5: hsl(27 87% 67%);
+  /* Charts */
+  --color-chart-1: hsl(0 100% 45%);
+  --color-chart-2: hsl(0 89% 60%);
+  --color-chart-3: hsl(0 75% 55%);
+  --color-chart-4: hsl(0 95% 65%);
+  --color-chart-5: hsl(0 85% 70%);
   
   --color-sidebar: hsl(0 0% 98%);
-  --color-sidebar-foreground: hsl(240 5.3% 26.1%);
-  --color-sidebar-primary: hsl(240 5.9% 10%);
-  --color-sidebar-primary-foreground: hsl(0 0% 98%);
-  --color-sidebar-accent: hsl(240 4.8% 95.9%);
-  --color-sidebar-accent-foreground: hsl(240 5.9% 10%);
-  --color-sidebar-border: hsl(220 13% 91%);
-  --color-sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --color-sidebar-foreground: hsl(0 0% 25%);
+  --color-sidebar-primary: hsl(0 100% 45%);
+  --color-sidebar-primary-foreground: hsl(0 0% 100%);
+  --color-sidebar-accent: hsl(0 0% 93%);
+  --color-sidebar-accent-foreground: hsl(0 0% 13%);
+  --color-sidebar-border: hsl(0 0% 88%);
+  --color-sidebar-ring: hsl(0 100% 45%);
 }
 
 @layer base {
@@ -72,4 +72,36 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold tracking-tight;
   }
+}
+
+/* Floating elevation animation for images */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-animation-slow {
+  animation: float 7s ease-in-out infinite;
+}
+
+.float-animation-slower {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Smooth hover effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(255, 0, 0, 0.15);
 }

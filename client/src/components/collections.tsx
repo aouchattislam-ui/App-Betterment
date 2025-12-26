@@ -11,13 +11,17 @@ interface ProductCardProps {
 export function ProductCard({ title, image, className, delay = 0 }: ProductCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay }}
-      className={cn("group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer", className)}
+      whileHover={{ y: -10 }}
+      className={cn(
+        "group relative overflow-hidden rounded-3xl aspect-[4/5] cursor-pointer card-hover",
+        className
+      )}
     >
-      <div className="absolute inset-0 bg-gray-200">
+      <div className="absolute inset-0 bg-gray-200 float-animation">
         <img
           src={image}
           alt={title}
@@ -25,14 +29,18 @@ export function ProductCard({ title, image, className, delay = 0 }: ProductCardP
         />
       </div>
       
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-70" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-80" />
       
-      <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-2 transition-transform duration-300 group-hover:translate-y-0">
-        <h3 className="text-xl md:text-2xl font-bold text-white mb-2 font-heading">{title}</h3>
-        <span className="inline-flex items-center text-sm font-medium text-secondary opacity-0 transition-opacity duration-300 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 delay-75">
-          مشاهدة المزيد <span className="mr-2">←</span>
+      <div className="absolute bottom-0 left-0 right-0 p-8">
+        <h3 className="text-2xl md:text-3xl font-black text-white mb-3 font-heading">{title}</h3>
+        <span className="inline-flex items-center text-sm font-bold text-primary opacity-0 transition-all duration-300 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0">
+          مشاهدة المزيد 
+          <span className="mr-3 text-lg">←</span>
         </span>
       </div>
+      
+      {/* Border accent */}
+      <div className="absolute inset-0 rounded-3xl border-2 border-primary/0 group-hover:border-primary/30 transition-all duration-300" />
     </motion.div>
   );
 }
@@ -66,14 +74,20 @@ export function Collections() {
   ];
 
   return (
-    <section id="collections" className="py-24 bg-gray-50">
+    <section id="collections" className="py-32 bg-gradient-to-b from-white to-gray-50">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <span className="text-secondary font-medium tracking-wider text-sm uppercase mb-4 block">اكتشف منتجاتنا</span>
-          <h2 className="text-4xl md:text-5xl font-bold text-primary">مجموعاتنا المتميزة</h2>
+        <div className="text-center mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <span className="text-primary font-black tracking-wider text-sm uppercase mb-4 block">اكتشف منتجاتنا</span>
+            <h2 className="text-4xl md:text-6xl font-black text-gray-900">مجموعاتنا المتميزة</h2>
+          </motion.div>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {collections.map((col, idx) => (
             <ProductCard 
               key={idx} 
