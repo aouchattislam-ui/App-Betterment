@@ -2,22 +2,24 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/languageContext";
 import { translations } from "@/lib/i18n";
+import { Star } from "lucide-react";
 
 interface ProductCardProps {
   title: string;
   image: string;
   className?: string;
   delay?: number;
+  viewText?: string;
 }
 
-export function ProductCard({ title, image, className, delay = 0, viewText = "مشاهدة المزيد" }: ProductCardProps & { viewText?: string }) {
+export function ProductCard({ title, image, className, delay = 0, viewText = "مشاهدة المزيد" }: ProductCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay }}
-      whileHover={{ y: -10 }}
+      whileHover={{ y: -12 }}
       className={cn(
         "group relative overflow-hidden rounded-3xl aspect-[4/5] cursor-pointer card-hover",
         className
@@ -31,18 +33,22 @@ export function ProductCard({ title, image, className, delay = 0, viewText = "م
         />
       </div>
       
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-80" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-85" />
+      
+      <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-0 group-hover:scale-100">
+        <Star className="w-6 h-6 text-accent fill-accent" />
+      </div>
       
       <div className="absolute bottom-0 left-0 right-0 p-8">
         <h3 className="text-2xl md:text-3xl font-black text-white mb-3 font-heading">{title}</h3>
-        <span className="inline-flex items-center text-sm font-bold text-primary opacity-0 transition-all duration-300 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0">
+        <span className="inline-flex items-center text-sm font-bold text-accent opacity-0 transition-all duration-300 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0">
           {viewText}
           <span className="mr-3 text-lg">←</span>
         </span>
       </div>
       
       {/* Border accent */}
-      <div className="absolute inset-0 rounded-3xl border-2 border-primary/0 group-hover:border-primary/30 transition-all duration-300" />
+      <div className="absolute inset-0 rounded-3xl border-2 border-primary/0 group-hover:border-primary/40 transition-all duration-300" />
     </motion.div>
   );
 }
@@ -81,22 +87,26 @@ export function Collections() {
   return (
     <section 
       id="collections" 
-      className="py-32 bg-gradient-to-b from-white to-gray-50"
+      className="py-40 bg-gradient-to-b from-white via-gray-50 to-white"
       dir={language === 'ar' ? 'rtl' : 'ltr'}
     >
       <div className="container mx-auto px-6">
-        <div className="text-center mb-20">
+        <div className="text-center mb-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="text-primary font-black tracking-wider text-sm uppercase mb-4 block">{t.collections.discover}</span>
-            <h2 className="text-4xl md:text-6xl font-black text-gray-900">{t.collections.title}</h2>
+            <span className="text-primary font-black tracking-wider text-sm uppercase mb-6 block flex items-center justify-center gap-2">
+              <span className="w-2 h-2 bg-primary rounded-full" />
+              {t.collections.discover}
+              <span className="w-2 h-2 bg-primary rounded-full" />
+            </span>
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-gray-900">{t.collections.title}</h2>
           </motion.div>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           {collections.map((col, idx) => (
             <ProductCard 
               key={idx} 

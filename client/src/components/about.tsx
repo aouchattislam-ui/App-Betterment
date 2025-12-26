@@ -10,11 +10,11 @@ export function About() {
   return (
     <section 
       id="about" 
-      className="py-32 overflow-hidden"
+      className="py-40 overflow-hidden bg-gradient-to-b from-white via-white to-gray-50"
       dir={language === 'ar' ? 'rtl' : 'ltr'}
     >
       <div className="container mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-20">
           <motion.div 
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -22,7 +22,7 @@ export function About() {
             transition={{ duration: 0.8 }}
             className="lg:w-1/2 relative"
           >
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl float-animation-slow border-4 border-primary">
+            <div className="relative rounded-3xl overflow-hidden shadow-premium-lg float-animation-slow border-4 border-primary">
               <img 
                 src="https://static.wixstatic.com/media/998729_db349099ee7e44f28cf001b11a58cc8f~mv2.jpg/v1/fill/w_800,h_800,al_c,q_85/about-img.jpg" 
                 alt="About Ao Groupe"
@@ -31,7 +31,11 @@ export function About() {
               <div className="absolute inset-0 bg-primary/5 mix-blend-multiply" />
             </div>
             {/* Decorative elements */}
-            <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-red-100 rounded-full -z-10 opacity-60" />
+            <motion.div 
+              animate={{ scale: [1, 1.05, 1] }}
+              transition={{ duration: 4, repeat: Infinity }}
+              className="absolute -bottom-8 -right-8 w-64 h-64 bg-gradient-to-br from-primary/20 to-accent/20 rounded-full -z-10 blur-3xl"
+            />
             <div className="absolute -top-8 -left-8 w-32 h-32 border-4 border-primary rounded-full -z-10" />
           </motion.div>
 
@@ -42,15 +46,18 @@ export function About() {
             transition={{ duration: 0.8 }}
             className="lg:w-1/2"
           >
-            <span className="text-primary font-black tracking-wider text-sm uppercase mb-4 block">{t.about.title}</span>
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-8 leading-tight">
-              {t.about.subtitle} <br/> <span className="text-primary">{t.about.highlight}</span>
+            <span className="text-primary font-black tracking-wider text-sm uppercase mb-4 block flex items-center gap-2">
+              <span className="w-1 h-1 bg-primary rounded-full" />
+              {t.about.title}
+            </span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 mb-8 leading-tight">
+              {t.about.subtitle} <br/> <span className="gradient-text">{t.about.highlight}</span>
             </h2>
-            <p className="text-lg text-gray-600 mb-10 leading-relaxed font-medium">
+            <p className="text-lg text-gray-600 mb-12 leading-relaxed font-medium">
               {t.about.description}
             </p>
 
-            <div className="space-y-5 mb-12">
+            <div className="space-y-5">
               {t.about.features.map((item, idx) => (
                 <motion.div 
                   key={idx} 
@@ -60,7 +67,7 @@ export function About() {
                   transition={{ delay: idx * 0.1 }}
                   className="flex items-center gap-4"
                 >
-                  <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-primary flex-shrink-0 shadow-lg">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center text-primary flex-shrink-0 shadow-premium">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <span className="text-gray-700 font-bold text-lg">{item}</span>

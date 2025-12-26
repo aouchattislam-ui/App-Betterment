@@ -6,10 +6,13 @@ import { Footer } from "@/components/footer";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/languageContext";
 import { translations } from "@/lib/i18n";
+import { useThemeColors } from "@/lib/useThemeColors";
+import { Zap } from "lucide-react";
 
 export default function Home() {
   const { language } = useLanguage();
   const t = translations[language];
+  useThemeColors();
 
   return (
     <div 
@@ -25,7 +28,7 @@ export default function Home() {
         {/* Vision Section */}
         <section 
           id="vision" 
-          className="py-40 bg-primary text-white relative overflow-hidden"
+          className="py-40 bg-gradient-to-r from-primary via-accent to-primary text-white relative overflow-hidden"
           dir={language === 'ar' ? 'rtl' : 'ltr'}
         >
           {/* Background pattern */}
@@ -40,8 +43,12 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-5xl md:text-7xl font-black mb-12 tracking-tight">{t.vision.title}</h2>
-              <p className="text-xl md:text-2xl text-red-50 max-w-4xl mx-auto leading-relaxed font-semibold italic">
+              <div className="flex items-center justify-center gap-3 mb-8">
+                <Zap className="w-8 h-8" />
+                <h2 className="text-5xl md:text-7xl font-black tracking-tight">{t.vision.title}</h2>
+                <Zap className="w-8 h-8" />
+              </div>
+              <p className="text-xl md:text-2xl text-white/90 max-w-4xl mx-auto leading-relaxed font-semibold italic">
                 "{t.vision.text}"
               </p>
             </motion.div>
