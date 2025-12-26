@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
+import { VideoSection } from "@/components/video-section";
 import { Collections } from "@/components/collections";
 import { About } from "@/components/about";
 import { Footer } from "@/components/footer";
@@ -22,6 +23,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <VideoSection />
         <About />
         <Collections />
         
