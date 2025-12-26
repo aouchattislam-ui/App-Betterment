@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/lib/languageContext";
+import { translations } from "@/lib/i18n";
 
 interface ProductCardProps {
   title: string;
@@ -8,7 +10,7 @@ interface ProductCardProps {
   delay?: number;
 }
 
-export function ProductCard({ title, image, className, delay = 0 }: ProductCardProps) {
+export function ProductCard({ title, image, className, delay = 0, viewText = "مشاهدة المزيد" }: ProductCardProps & { viewText?: string }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -34,7 +36,7 @@ export function ProductCard({ title, image, className, delay = 0 }: ProductCardP
       <div className="absolute bottom-0 left-0 right-0 p-8">
         <h3 className="text-2xl md:text-3xl font-black text-white mb-3 font-heading">{title}</h3>
         <span className="inline-flex items-center text-sm font-bold text-primary opacity-0 transition-all duration-300 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0">
-          مشاهدة المزيد 
+          {viewText}
           <span className="mr-3 text-lg">←</span>
         </span>
       </div>
@@ -46,6 +48,9 @@ export function ProductCard({ title, image, className, delay = 0 }: ProductCardP
 }
 
 export function Collections() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   const collections = [
     {
       title: "Our Collection",
@@ -74,7 +79,11 @@ export function Collections() {
   ];
 
   return (
-    <section id="collections" className="py-32 bg-gradient-to-b from-white to-gray-50">
+    <section 
+      id="collections" 
+      className="py-32 bg-gradient-to-b from-white to-gray-50"
+      dir={language === 'ar' ? 'rtl' : 'ltr'}
+    >
       <div className="container mx-auto px-6">
         <div className="text-center mb-20">
           <motion.div
@@ -82,8 +91,8 @@ export function Collections() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="text-primary font-black tracking-wider text-sm uppercase mb-4 block">اكتشف منتجاتنا</span>
-            <h2 className="text-4xl md:text-6xl font-black text-gray-900">مجموعاتنا المتميزة</h2>
+            <span className="text-primary font-black tracking-wider text-sm uppercase mb-4 block">{t.collections.discover}</span>
+            <h2 className="text-4xl md:text-6xl font-black text-gray-900">{t.collections.title}</h2>
           </motion.div>
         </div>
         
@@ -94,6 +103,7 @@ export function Collections() {
               title={col.title} 
               image={col.image} 
               delay={idx * 0.1}
+              viewText={t.collections.view}
             />
           ))}
         </div>

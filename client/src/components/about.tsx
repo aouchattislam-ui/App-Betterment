@@ -1,9 +1,18 @@
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
+import { useLanguage } from "@/lib/languageContext";
+import { translations } from "@/lib/i18n";
 
 export function About() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
-    <section id="about" className="py-32 overflow-hidden">
+    <section 
+      id="about" 
+      className="py-32 overflow-hidden"
+      dir={language === 'ar' ? 'rtl' : 'ltr'}
+    >
       <div className="container mx-auto px-6">
         <div className="flex flex-col lg:flex-row items-center gap-16">
           <motion.div 
@@ -31,35 +40,30 @@ export function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:w-1/2 text-right"
+            className="lg:w-1/2"
           >
-            <span className="text-primary font-black tracking-wider text-sm uppercase mb-4 block">حول آو جروب</span>
+            <span className="text-primary font-black tracking-wider text-sm uppercase mb-4 block">{t.about.title}</span>
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-8 leading-tight">
-              خيارك الأمثل <br/> <span className="text-primary">لبيئة معيشية أفضل</span>
+              {t.about.subtitle} <br/> <span className="text-primary">{t.about.highlight}</span>
             </h2>
             <p className="text-lg text-gray-600 mb-10 leading-relaxed font-medium">
-              مرحبًا بك في Ao Group، شريكك الموثوق به للحلول المنزلية المبتكرة. كشركة مقرها في الجزائر، نحن نفخر بتقديم منتجات عالية الجودة مصممة لتعزيز تجربتك اليومية. نحن نجمع بين التصميم العصري والوظائف العملية لنخلق لك مساحة تعشق العيش فيها.
+              {t.about.description}
             </p>
 
             <div className="space-y-5 mb-12">
-              {[
-                "منتجات عالية الجودة ومبتكرة",
-                "تصاميم عصرية تناسب كل الأذواق",
-                "خدمة عملاء متميزة وموثوقة",
-                "شحن سريع لجميع ولايات الجزائر"
-              ].map((item, idx) => (
+              {t.about.features.map((item, idx) => (
                 <motion.div 
                   key={idx} 
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className="flex items-center gap-4 justify-end"
+                  className="flex items-center gap-4"
                 >
-                  <span className="text-gray-700 font-bold text-lg">{item}</span>
                   <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-primary flex-shrink-0 shadow-lg">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
+                  <span className="text-gray-700 font-bold text-lg">{item}</span>
                 </motion.div>
               ))}
             </div>

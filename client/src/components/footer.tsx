@@ -1,8 +1,22 @@
-import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/lib/languageContext";
+import { translations } from "@/lib/i18n";
 
 export function Footer() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
+  const quickLinks = [
+    { name: t.nav.home, href: "#hero" },
+    { name: t.nav.about, href: "#about" },
+    { name: t.nav.collections, href: "#collections" },
+    { name: t.nav.vision, href: "#vision" },
+  ];
+
   return (
-    <footer className="bg-gray-900 text-white py-20 relative overflow-hidden">
+    <footer 
+      className="bg-gray-900 text-white py-20 relative overflow-hidden"
+      dir={language === 'ar' ? 'rtl' : 'ltr'}
+    >
       {/* Background accent */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full -z-10 blur-3xl" />
       
@@ -13,17 +27,17 @@ export function Footer() {
               <span className="text-primary">AO</span> GROUPE
             </h2>
             <p className="text-gray-300 max-w-sm text-lg leading-relaxed font-medium">
-              شريكك الموثوق للحلول المنزلية المبتكرة في الجزائر. نبتكر لنمط حياة أفضل.
+              {t.footer.description}
             </p>
           </div>
           
           <div>
-            <h3 className="text-lg font-black mb-8 text-primary uppercase tracking-wider">روابط سريعة</h3>
+            <h3 className="text-lg font-black mb-8 text-primary uppercase tracking-wider">{t.footer.quickLinks}</h3>
             <ul className="space-y-4">
-              {['الرئيسية', 'من نحن', 'المجموعات', 'رؤيتنا'].map((item) => (
-                <li key={item}>
-                  <a href="#" className="text-gray-400 hover:text-primary transition-all duration-300 flex items-center gap-2 group font-medium">
-                    <span className="group-hover:-translate-x-1 transition-transform">{item}</span>
+              {quickLinks.map((item) => (
+                <li key={item.name}>
+                  <a href={item.href} className="text-gray-400 hover:text-primary transition-all duration-300 flex items-center gap-2 group font-medium">
+                    <span className="group-hover:-translate-x-1 transition-transform">{item.name}</span>
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
                   </a>
                 </li>
@@ -32,7 +46,7 @@ export function Footer() {
           </div>
           
           <div>
-            <h3 className="text-lg font-black mb-8 text-primary uppercase tracking-wider">تواصل معنا</h3>
+            <h3 className="text-lg font-black mb-8 text-primary uppercase tracking-wider">{t.footer.contact}</h3>
             <ul className="space-y-4 text-gray-400 font-medium">
               <li>Alger, Algérie</li>
               <li>
@@ -50,10 +64,10 @@ export function Footer() {
         </div>
         
         <div className="border-t border-white/10 pt-10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500 font-medium">
-          <p>© 2025 AO Groupe. جميع الحقوق محفوظة.</p>
+          <p>{t.footer.copyright}</p>
           <div className="flex gap-8">
-            <a href="#" className="hover:text-primary transition-colors">سياسة الخصوصية</a>
-            <a href="#" className="hover:text-primary transition-colors">الشروط والأحكام</a>
+            <a href="#" className="hover:text-primary transition-colors">{t.footer.privacy}</a>
+            <a href="#" className="hover:text-primary transition-colors">{t.footer.terms}</a>
           </div>
         </div>
       </div>

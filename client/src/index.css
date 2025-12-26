@@ -9,7 +9,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   
-  /* Modern Red & White Theme */
+  /* Modern Red & White Theme - Enhanced Red */
   --color-background: hsl(0 0% 100%);
   --color-foreground: hsl(0 0% 13%);
   
@@ -19,8 +19,8 @@
   --color-popover: hsl(0 0% 100%);
   --color-popover-foreground: hsl(0 0% 13%);
   
-  /* Primary: Vibrant Red */
-  --color-primary: hsl(0 100% 45%);
+  /* Primary: Beautiful Deep Red */
+  --color-primary: hsl(0 89% 50%);
   --color-primary-foreground: hsl(0 0% 100%);
   
   /* Secondary: White with Gray accents */
@@ -30,7 +30,7 @@
   --color-muted: hsl(0 0% 93%);
   --color-muted-foreground: hsl(0 0% 45%);
   
-  --color-accent: hsl(0 100% 45%);
+  --color-accent: hsl(0 89% 50%);
   --color-accent-foreground: hsl(0 0% 100%);
   
   --color-destructive: hsl(0 84.2% 60.2%);
@@ -38,7 +38,7 @@
   
   --color-border: hsl(0 0% 90%);
   --color-input: hsl(0 0% 90%);
-  --color-ring: hsl(0 100% 45%);
+  --color-ring: hsl(0 89% 50%);
   
   --color-radius: 0.5rem;
   
@@ -46,20 +46,20 @@
   --font-heading: 'Cairo', 'Montserrat', sans-serif;
   
   /* Charts */
-  --color-chart-1: hsl(0 100% 45%);
-  --color-chart-2: hsl(0 89% 60%);
-  --color-chart-3: hsl(0 75% 55%);
-  --color-chart-4: hsl(0 95% 65%);
-  --color-chart-5: hsl(0 85% 70%);
+  --color-chart-1: hsl(0 89% 50%);
+  --color-chart-2: hsl(0 85% 55%);
+  --color-chart-3: hsl(0 80% 60%);
+  --color-chart-4: hsl(0 90% 65%);
+  --color-chart-5: hsl(0 88% 70%);
   
   --color-sidebar: hsl(0 0% 98%);
   --color-sidebar-foreground: hsl(0 0% 25%);
-  --color-sidebar-primary: hsl(0 100% 45%);
+  --color-sidebar-primary: hsl(0 89% 50%);
   --color-sidebar-primary-foreground: hsl(0 0% 100%);
   --color-sidebar-accent: hsl(0 0% 93%);
   --color-sidebar-accent-foreground: hsl(0 0% 13%);
   --color-sidebar-border: hsl(0 0% 88%);
-  --color-sidebar-ring: hsl(0 100% 45%);
+  --color-sidebar-ring: hsl(0 89% 50%);
 }
 
 @layer base {
@@ -103,5 +103,5 @@
 
 .card-hover:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(255, 0, 0, 0.15);
+  box-shadow: 0 20px 40px rgba(239, 68, 68, 0.15);
 }

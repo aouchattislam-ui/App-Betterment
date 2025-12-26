@@ -4,10 +4,18 @@ import { Collections } from "@/components/collections";
 import { About } from "@/components/about";
 import { Footer } from "@/components/footer";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/lib/languageContext";
+import { translations } from "@/lib/i18n";
 
 export default function Home() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
-    <div className="min-h-screen bg-background font-sans text-right" dir="rtl">
+    <div 
+      className="min-h-screen bg-background font-sans" 
+      dir={language === 'ar' ? 'rtl' : 'ltr'}
+    >
       <Navbar />
       <main>
         <Hero />
@@ -15,7 +23,11 @@ export default function Home() {
         <Collections />
         
         {/* Vision Section */}
-        <section id="vision" className="py-40 bg-primary text-white relative overflow-hidden">
+        <section 
+          id="vision" 
+          className="py-40 bg-primary text-white relative overflow-hidden"
+          dir={language === 'ar' ? 'rtl' : 'ltr'}
+        >
           {/* Background pattern */}
           <div className="absolute inset-0 opacity-10">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,white_1px,transparent_1px)] bg-[length:40px_40px]" />
@@ -28,9 +40,9 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-5xl md:text-7xl font-black mb-12 tracking-tight">رؤيتـنـا</h2>
+              <h2 className="text-5xl md:text-7xl font-black mb-12 tracking-tight">{t.vision.title}</h2>
               <p className="text-xl md:text-2xl text-red-50 max-w-4xl mx-auto leading-relaxed font-semibold italic">
-                "نحن نتصور منزلًا مريحًا لكل عائلة جزائرية. مهمتنا هي توفير حلول متطورة لمختلف التطبيقات المنزلية، مما يساعد على تحسين مساحات المعيشة الخاصة بك."
+                "{t.vision.text}"
               </p>
             </motion.div>
           </div>
