@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/languageContext";
+import { useTheme } from "@/lib/themeContext";
 import { translations } from "@/lib/i18n";
 import { Star } from "lucide-react";
 
@@ -13,6 +14,9 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ title, image, className, delay = 0, viewText = "مشاهدة المزيد" }: ProductCardProps) {
+  const { theme } = useTheme();
+  const isDark = theme === 'black';
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -33,29 +37,40 @@ export function ProductCard({ title, image, className, delay = 0, viewText = "م
         />
       </div>
       
-      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-85" />
+      <div className={`absolute inset-0 transition-opacity duration-300 group-hover:opacity-90 ${
+        isDark 
+          ? 'bg-gradient-to-t from-black/98 via-black/60 to-transparent opacity-80' 
+          : 'bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-70'
+      }`} />
       
       <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-0 group-hover:scale-100">
-        <Star className="w-6 h-6 text-accent fill-accent" />
+        <motion.div
+          animate={{ rotate: [0, 20, -20, 0] }}
+          transition={{ duration: 0.5 }}
+        >
+          <Star className="w-7 h-7 text-primary fill-primary drop-shadow-lg" />
+        </motion.div>
       </div>
       
       <div className="absolute bottom-0 left-0 right-0 p-8">
         <h3 className="text-2xl md:text-3xl font-black text-white mb-3 font-heading">{title}</h3>
-        <span className="inline-flex items-center text-sm font-bold text-accent opacity-0 transition-all duration-300 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0">
+        <span className="inline-flex items-center text-sm font-black text-primary opacity-0 transition-all duration-300 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0">
           {viewText}
-          <span className="mr-3 text-lg">←</span>
+          <span className="ml-3 text-lg">←</span>
         </span>
       </div>
       
-      {/* Border accent */}
-      <div className="absolute inset-0 rounded-3xl border-2 border-primary/0 group-hover:border-primary/40 transition-all duration-300" />
+      {/* Border accent with glow */}
+      <div className={`absolute inset-0 rounded-3xl border-2 border-primary/0 group-hover:border-primary/50 group-hover:shadow-glow transition-all duration-300`} />
     </motion.div>
   );
 }
 
 export function Collections() {
   const { language } = useLanguage();
+  const { theme } = useTheme();
   const t = translations[language];
+  const isDark = theme === 'black';
 
   const collections = [
     {
@@ -87,7 +102,11 @@ export function Collections() {
   return (
     <section 
       id="collections" 
-      className="py-40 bg-gradient-to-b from-white via-gray-50 to-white"
+      className={`py-40 ${
+        isDark 
+          ? 'bg-gradient-to-b from-black via-gray-900 to-black' 
+          : 'bg-gradient-to-b from-white via-gray-50 to-white'
+      }`}
       dir={language === 'ar' ? 'rtl' : 'ltr'}
     >
       <div className="container mx-auto px-6">
@@ -97,12 +116,14 @@ export function Collections() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="text-primary font-black tracking-wider text-sm uppercase mb-6 block flex items-center justify-center gap-2">
+            <span className={`text-primary font-black tracking-wider text-sm uppercase mb-6 block flex items-center justify-center gap-2`}>
               <span className="w-2 h-2 bg-primary rounded-full" />
               {t.collections.discover}
               <span className="w-2 h-2 bg-primary rounded-full" />
             </span>
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-gray-900">{t.collections.title}</h2>
+            <h2 className={`text-4xl md:text-6xl lg:text-7xl font-black ${isDark ? 'text-white' : 'text-gray-900'}`}>
+              {t.collections.title}
+            </h2>
           </motion.div>
         </div>
         

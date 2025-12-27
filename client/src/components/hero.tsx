@@ -2,32 +2,40 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/languageContext";
+import { useTheme } from "@/lib/themeContext";
 import { translations } from "@/lib/i18n";
 
 export function Hero() {
   const { language } = useLanguage();
+  const { theme } = useTheme();
   const t = translations[language];
+  const isDark = theme === 'black';
 
   return (
     <section 
       id="hero" 
-      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-white via-blue-50/20 to-white pt-20"
+      className={`relative min-h-screen w-full overflow-hidden pt-20 ${
+        isDark 
+          ? 'bg-gradient-to-br from-black via-gray-900 to-black' 
+          : 'bg-gradient-to-br from-white via-blue-50/20 to-white'
+      }`}
       dir={language === 'ar' ? 'rtl' : 'ltr'}
     >
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-      </div>
-
-      {/* Background Image with Overlay */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
-        style={{
-          backgroundImage: "url('https://static.wixstatic.com/media/998729_db349099ee7e44f28cf001b11a58cc8f~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_90,enc_avif,quality_auto/Hero.jpg')",
-        }}
-      >
-        <div className="absolute inset-0 bg-white/45 backdrop-blur-sm" />
+        <div className={`absolute top-20 right-10 w-96 h-96 rounded-full blur-3xl animate-pulse ${
+          isDark ? 'bg-primary/10' : 'bg-primary/5'
+        }`} />
+        <div className={`absolute bottom-20 left-10 w-96 h-96 rounded-full blur-3xl animate-pulse ${
+          isDark ? 'bg-primary/10' : 'bg-primary/5'
+        }`} style={{ animationDelay: '1s' }} />
+        
+        {/* Grid background for dark theme */}
+        {isDark && (
+          <div className="absolute inset-0 opacity-5">
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,.1)_1px,transparent_1px),linear-gradient(rgba(255,255,255,.1)_1px,transparent_1px)] bg-[size:40px_40px]" />
+          </div>
+        )}
       </div>
 
       <div className="relative z-10 container mx-auto px-6 h-screen flex flex-col justify-center items-center text-center">
@@ -35,19 +43,23 @@ export function Hero() {
           initial={{ opacity: 0, y: 30, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex items-center gap-2"
+          className={`flex items-center gap-2 px-4 py-2 rounded-full border-2 border-primary ${
+            isDark 
+              ? 'bg-black/40 backdrop-blur-md' 
+              : 'bg-white/90'
+          } text-xs font-black tracking-widest shadow-lg`}
         >
-          <span className="inline-block px-4 py-2 rounded-full border-2 border-primary bg-white/90 text-xs font-black tracking-widest text-primary shadow-premium flex items-center gap-2">
-            <Sparkles className="w-4 h-4" />
-            {t.hero.tagline}
-          </span>
+          <Sparkles className="w-4 h-4 text-primary" />
+          <span className="text-primary">{t.hero.tagline}</span>
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-black mt-12 mb-6 tracking-tighter leading-tight text-gray-900"
+          className={`text-5xl md:text-7xl lg:text-8xl font-black mt-12 mb-6 tracking-tighter leading-tight ${
+            isDark ? 'text-white' : 'text-gray-900'
+          }`}
         >
           {t.hero.title}
           <br />
@@ -58,7 +70,9 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-lg md:text-xl text-gray-700 max-w-2xl mb-12 font-medium leading-relaxed"
+          className={`text-lg md:text-xl max-w-2xl mb-12 font-bold leading-relaxed ${
+            isDark ? 'text-gray-400' : 'text-gray-700'
+          }`}
         >
           {t.hero.description}
         </motion.p>
@@ -71,15 +85,18 @@ export function Hero() {
         >
           <Button 
             size="lg" 
-            className="bg-primary text-white hover:bg-opacity-90 rounded-full px-8 py-6 text-lg font-black shadow-premium-lg hover:shadow-premium-lg transition-all transform hover:scale-105"
+            className="bg-primary text-white hover:bg-primary/90 rounded-full px-10 py-6 text-lg font-black shadow-2xl hover:shadow-2xl transition-all transform hover:scale-105"
           >
             {t.hero.browse}
-            <ArrowLeft className="mr-2 h-5 w-5" />
+            <ArrowLeft className="ml-2 h-5 w-5" />
           </Button>
           <Button 
             size="lg" 
-            variant="outline" 
-            className="bg-white/95 hover:bg-white text-primary border-2 border-primary rounded-full px-8 py-6 text-lg font-black shadow-premium hover:shadow-premium-lg transition-all transform hover:scale-105"
+            className={`rounded-full px-10 py-6 text-lg font-black border-2 transition-all transform hover:scale-105 ${
+              isDark
+                ? 'bg-white/10 hover:bg-white/20 text-white border-white/30'
+                : 'bg-white hover:bg-gray-100 text-primary border-primary'
+            }`}
           >
             {t.hero.learn}
           </Button>
@@ -91,7 +108,9 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-primary z-20"
+        className={`absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20 ${
+          isDark ? 'text-primary' : 'text-primary'
+        }`}
       >
         <span className="text-xs tracking-widest uppercase font-black">{t.hero.scroll}</span>
         <motion.div 

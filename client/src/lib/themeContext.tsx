@@ -10,7 +10,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('red');
+  const [theme, setTheme] = useState<Theme>('black');
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
@@ -41,10 +41,10 @@ export const themeColors: Record<Theme, { primary: string; secondary: string; ac
     dark: 'hsl(222 84% 5%)',
   },
   black: {
-    primary: 'hsl(0 0% 0%)',
+    primary: 'hsl(0 89% 45%)',
     secondary: 'hsl(0 0% 98%)',
-    accent: 'hsl(0 0% 20%)',
-    dark: 'hsl(0 0% 5%)',
+    accent: 'hsl(0 89% 45%)',
+    dark: 'hsl(0 0% 8%)',
   },
   gold: {
     primary: 'hsl(39 100% 50%)',
