@@ -38,7 +38,7 @@ export function VideoSection() {
           <h2 className={`text-4xl md:text-6xl font-black mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>
             رحلتنا نحو <span className="gradient-text">الابتكار والتميز</span>
           </h2>
-          <p className={`text-lg max-w-2xl mx-auto ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+          <p className={`text-lg max-w-2xl mx-auto font-black ${isDark ? 'text-gray-300' : 'text-gray-800'}`}>
             اشهد على جودة منتجاتنا واحترافيتنا من خلال هذا الفيديو الإبداعي
           </p>
         </motion.div>
@@ -116,7 +116,7 @@ export function VideoSection() {
               <h3 className={`text-xl font-black mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
                 {feature.title}
               </h3>
-              <p className={`font-bold ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+              <p className={`font-black ${isDark ? 'text-gray-300' : 'text-gray-800'}`}>
                 {feature.desc}
               </p>
             </motion.div>

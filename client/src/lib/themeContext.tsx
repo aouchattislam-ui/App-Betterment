@@ -10,7 +10,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('black');
+  const [theme, setTheme] = useState<Theme>('red');
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>

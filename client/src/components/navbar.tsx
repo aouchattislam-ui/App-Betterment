@@ -48,14 +48,9 @@ export function Navbar() {
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
         {/* Logo with split colors */}
-        <div className="flex items-center gap-1 text-2xl font-black tracking-tighter">
-          <span className={cn(
-            "transition-colors duration-300",
-            isDark ? "text-white" : "text-black"
-          )}>
-            AO
-          </span>
-          <span className="text-primary font-black">GROUPE</span>
+        <div className="flex items-center gap-0.5 text-3xl font-black tracking-tight">
+          <span className="text-black">AO</span>
+          <span className="text-primary">GROUPE</span>
         </div>
 
         {/* Desktop Nav */}
@@ -65,10 +60,10 @@ export function Navbar() {
               key={link.name}
               href={link.href}
               className={cn(
-                "text-sm font-semibold transition-colors relative group",
+                "text-sm font-black transition-colors relative group",
                 isDark
                   ? "text-gray-300 hover:text-white"
-                  : "text-gray-700 hover:text-primary"
+                  : "text-gray-900 hover:text-primary"
               )}
             >
               {link.name}
@@ -106,8 +101,8 @@ export function Navbar() {
                     key={link.name}
                     href={link.href}
                     className={cn(
-                      "text-lg font-semibold transition-colors",
-                      isDark ? "text-gray-300 hover:text-white" : "text-gray-700 hover:text-primary"
+                      "text-lg font-black transition-colors",
+                      isDark ? "text-gray-300 hover:text-white" : "text-gray-900 hover:text-primary"
                     )}
                   >
                     {link.name}

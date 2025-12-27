@@ -39,7 +39,7 @@ export function Footer() {
                 <span className="text-primary">GROUPE</span>
               </span>
             </div>
-            <p className="text-gray-400 max-w-sm text-lg leading-relaxed font-bold">
+            <p className="text-gray-400 max-w-sm text-lg leading-relaxed font-black">
               {t.footer.description}
             </p>
           </div>
@@ -52,7 +52,7 @@ export function Footer() {
             <ul className="space-y-4">
               {quickLinks.map((item) => (
                 <li key={item.name}>
-                  <a href={item.href} className="text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2 group font-bold">
+                  <a href={item.href} className="text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2 group font-black">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
                     <span className="group-hover:-translate-x-1 transition-transform">{item.name}</span>
                   </a>
@@ -66,7 +66,7 @@ export function Footer() {
               <span className="w-1 h-1 bg-primary rounded-full" />
               {t.footer.contact}
             </h3>
-            <ul className="space-y-4 text-gray-400 font-bold">
+            <ul className="space-y-4 text-gray-400 font-black">
               <li>Alger, Algérie</li>
               <li>
                 <a href="mailto:contact@aogroupe.com" className="hover:text-white transition-colors">
@@ -82,7 +82,7 @@ export function Footer() {
           </div>
         </div>
         
-        <div className="border-t border-white/10 pt-12 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500 font-bold">
+        <div className="border-t border-white/10 pt-12 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500 font-black">
           <p>{t.footer.copyright}</p>
           <div className="flex gap-8">
             <a href="#" className="hover:text-white transition-colors">{t.footer.privacy}</a>

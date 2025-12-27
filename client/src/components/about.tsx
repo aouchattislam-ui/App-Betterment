@@ -68,8 +68,8 @@ export function About() {
             }`}>
               {t.about.subtitle} <br/> <span className="gradient-text">{t.about.highlight}</span>
             </h2>
-            <p className={`text-lg mb-12 leading-relaxed font-bold ${
-              isDark ? 'text-gray-300' : 'text-gray-600'
+            <p className={`text-lg mb-12 leading-relaxed font-black ${
+              isDark ? 'text-gray-300' : 'text-gray-800'
             }`}>
               {t.about.description}
             </p>
@@ -91,7 +91,7 @@ export function About() {
                   }`}>
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <span className={`font-bold text-lg ${isDark ? 'text-gray-200' : 'text-gray-700'}`}>{item}</span>
+                  <span className={`font-black text-lg ${isDark ? 'text-gray-200' : 'text-gray-900'}`}>{item}</span>
                 </motion.div>
               ))}
             </div>
