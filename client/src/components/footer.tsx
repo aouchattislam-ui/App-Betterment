@@ -36,7 +36,7 @@ export function Footer() {
               <Zap className="w-8 h-8 text-primary" />
               <span className="flex items-center gap-1">
                 <span>AO</span>
-                <span className="text-primary">GROUPE</span>
+                <span className="text-primary">GROUP</span>
               </span>
             </div>
             <p className="text-gray-400 max-w-sm text-lg leading-relaxed font-black">

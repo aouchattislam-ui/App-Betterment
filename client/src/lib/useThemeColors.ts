@@ -3,24 +3,24 @@ import { useTheme } from './themeContext';
 
 export const themeVariants = {
   red: {
-    '--color-primary': 'hsl(0 89% 50%)',
-    '--color-accent': 'hsl(0 100% 45%)',
-    '--color-ring': 'hsl(0 89% 50%)',
+    '--color-primary': 'hsl(0 85% 48%)',
+    '--color-accent': 'hsl(0 86% 45%)',
+    '--color-ring': 'hsl(0 85% 48%)',
   },
   blue: {
-    '--color-primary': 'hsl(217 91% 60%)',
-    '--color-accent': 'hsl(217 100% 55%)',
-    '--color-ring': 'hsl(217 91% 60%)',
+    '--color-primary': 'hsl(217 85% 55%)',
+    '--color-accent': 'hsl(217 90% 52%)',
+    '--color-ring': 'hsl(217 85% 55%)',
   },
   black: {
-    '--color-primary': 'hsl(0 0% 0%)',
-    '--color-accent': 'hsl(0 0% 20%)',
-    '--color-ring': 'hsl(0 0% 0%)',
+    '--color-primary': 'hsl(0 0% 15%)',
+    '--color-accent': 'hsl(0 0% 25%)',
+    '--color-ring': 'hsl(0 0% 15%)',
   },
   gold: {
-    '--color-primary': 'hsl(39 100% 50%)',
-    '--color-accent': 'hsl(39 100% 45%)',
-    '--color-ring': 'hsl(39 100% 50%)',
+    '--color-primary': 'hsl(39 95% 48%)',
+    '--color-accent': 'hsl(39 96% 45%)',
+    '--color-ring': 'hsl(39 95% 48%)',
   },
 };
 

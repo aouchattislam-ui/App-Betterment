@@ -50,7 +50,7 @@ export function Navbar() {
         {/* Logo with split colors */}
         <div className="flex items-center gap-0.5 text-3xl font-black tracking-tight">
           <span className="text-black">AO</span>
-          <span className="text-primary">GROUPE</span>
+          <span className="text-primary">GROUP</span>
         </div>
 
         {/* Desktop Nav */}

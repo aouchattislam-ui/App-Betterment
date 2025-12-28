@@ -29,27 +29,27 @@ export function useTheme() {
 
 export const themeColors: Record<Theme, { primary: string; secondary: string; accent: string; dark: string }> = {
   red: {
-    primary: 'hsl(0 89% 50%)',
+    primary: 'hsl(0 85% 48%)',
     secondary: 'hsl(0 0% 98%)',
-    accent: 'hsl(0 100% 45%)',
+    accent: 'hsl(0 86% 45%)',
     dark: 'hsl(0 0% 13%)',
   },
   blue: {
-    primary: 'hsl(217 91% 60%)',
+    primary: 'hsl(217 85% 55%)',
     secondary: 'hsl(210 40% 98%)',
-    accent: 'hsl(217 100% 55%)',
+    accent: 'hsl(217 90% 52%)',
     dark: 'hsl(222 84% 5%)',
   },
   black: {
-    primary: 'hsl(0 89% 45%)',
+    primary: 'hsl(0 0% 15%)',
     secondary: 'hsl(0 0% 98%)',
-    accent: 'hsl(0 89% 45%)',
+    accent: 'hsl(0 0% 25%)',
     dark: 'hsl(0 0% 8%)',
   },
   gold: {
-    primary: 'hsl(39 100% 50%)',
+    primary: 'hsl(39 95% 48%)',
     secondary: 'hsl(40 100% 97%)',
-    accent: 'hsl(39 100% 45%)',
+    accent: 'hsl(39 96% 45%)',
     dark: 'hsl(0 0% 10%)',
   },
 };
